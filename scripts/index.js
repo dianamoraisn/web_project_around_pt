@@ -1,6 +1,6 @@
 const editButton = document.querySelector(".profile__edit-button");
 const editPopup = document.querySelector("#edit-popup");
-const closeButton = editPopup.querySelector(".popup__close");
+const editPopupCloseButton = editPopup.querySelector(".popup__close");
 
 const imagePopup = document.querySelector("#image-popup");
 const popupImage = imagePopup.querySelector(".popup__image");
@@ -40,9 +40,9 @@ const imageUrlInput = newCardForm.querySelector(
 editButton.addEventListener("click", handleOpenEditModal);
 
 
-closeButton.addEventListener("click", function () {
+editPopupCloseButton.addEventListener("click", function () {
   closeModal(editPopup);
-});
+}); 
 
 imagePopupCloseButton.addEventListener("click", function () {
   closeModal(imagePopup);
@@ -50,15 +50,7 @@ imagePopupCloseButton.addEventListener("click", function () {
 
 const profileForm = document.querySelector("#edit-profile-form");
 
-
-function handleProfileFormSubmit(evt) {
-  evt.preventDefault();
-
-  profileTitle.textContent = nameInput.value;
-  profileDescription.textContent = descriptionInput.value;
-
-  closeModal(editPopup);
-}
+profileForm.addEventListener("submit", handleProfileFormSubmit);
 
 
 function handleProfileFormSubmit(evt) {
@@ -69,6 +61,7 @@ function handleProfileFormSubmit(evt) {
 
   closeModal(editPopup);
 }
+
 
 
 
