@@ -9,24 +9,30 @@ const imagePopupCloseButton = imagePopup.querySelector(".popup__close");
 
 const addButton = document.querySelector(".profile__add-button");
 const newCardPopup = document.querySelector("#new-card-popup");
-const newCardCloseButton = newCardPopup.querySelector(".popup__close");
 
+
+
+function handleEscapeKey(evt) {
+  if (evt.key === "Escape") {
+    closeModal(document.querySelector(".popup_is-opened"));
+  }
+}
 
 function openModal(modal) {
   modal.classList.add("popup_is-opened");
+  document.addEventListener("keydown", handleEscapeKey);
 }
 
 function closeModal(modal) {
   modal.classList.remove("popup_is-opened");
+  document.removeEventListener("keydown", handleEscapeKey);
 }
+
 
 addButton.addEventListener("click", function () {
   openModal(newCardPopup);
 });
 
-newCardCloseButton.addEventListener("click", function () {
-  closeModal(newCardPopup);
-});
 
 const newCardForm = document.querySelector("#new-card-form");
 const placeNameInput = newCardForm.querySelector(
@@ -40,12 +46,25 @@ const imageUrlInput = newCardForm.querySelector(
 editButton.addEventListener("click", handleOpenEditModal);
 
 
-editPopupCloseButton.addEventListener("click", function () {
-  closeModal(editPopup);
-}); 
+const popupList = Array.from(document.querySelectorAll(".popup"));
 
-imagePopupCloseButton.addEventListener("click", function () {
-  closeModal(imagePopup);
+function closeModalOnOverlayClick(evt) {
+  if (evt.target === evt.currentTarget) {
+    closeModal(evt.currentTarget);
+  }
+}
+
+popupList.forEach((popup) => {
+  popup.addEventListener("mousedown", closeModalOnOverlayClick);
+});
+
+const closeButtonList = Array.from(document.querySelectorAll(".popup__close"));
+
+closeButtonList.forEach((closeButton) => {
+  const popup = closeButton.closest(".popup");
+  closeButton.addEventListener("click", function () {
+    closeModal(popup);
+  });
 });
 
 const profileForm = document.querySelector("#edit-profile-form");
@@ -82,8 +101,14 @@ function fillProfileForm() {
 
 function handleOpenEditModal() {
   fillProfileForm();
+  resetValidation(profileForm);
   openModal(editPopup);
 }
+
+addButton.addEventListener("click", function () {
+  resetValidation(newCardForm);
+  openModal(newCardPopup);
+});
 
 
 
@@ -119,10 +144,7 @@ const initialCards = [
 const cardTemplate = document.querySelector("#card-template").content;
 const cardsList = document.querySelector(".cards__list");
 
-function getCardElement(
-  name = "Lugar sem nome",
-  link = "./images/placeholder.jpg"
-) {
+function getCardElement(name, link) {
   const cardElement = cardTemplate
     .querySelector(".card")
     .cloneNode(true);

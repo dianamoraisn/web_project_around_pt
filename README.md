@@ -1,42 +1,42 @@
-# Tripleten web_project_around_pt
+# Around The U.S. — Galeria Interativa
 
-# Projeto: Around The U.S. — Galeria Interativa
+Projeto desenvolvido no curso de Desenvolvimento Web da TripleTen (repositório `web_project_around_pt`). É uma página responsiva com uma galeria de cartões de lugares dos Estados Unidos, na qual o usuário edita o perfil, adiciona e remove cartões, curte fotos e as amplia em pop-ups, com formulários validados em tempo real.
 
-Uma página web responsiva e interativa desenvolvida como parte do currículo de Desenvolvimento Web da TripleTen. O projeto consiste em uma galeria de cartões com fotografias de diferentes lugares dos Estados Unidos, permitindo que os usuários personalizem seu perfil e interajam com os cartões exibidos na página.
-
----
-
-## 🚀 Tecnologias Utilizadas
-
-- **HTML5:** Estruturação semântica da página e utilização de templates para criação dinâmica de cartões.
-- **CSS3:** Estilização dos elementos utilizando a metodologia BEM (Block, Element, Modifier).
-- **JavaScript:** Manipulação do DOM, gerenciamento de eventos e criação de elementos dinâmicos.
-- **Responsividade:** Adaptação do layout para diferentes tamanhos de tela.
-- **Git e GitHub:** Controle de versão e hospedagem do código-fonte.
+🔗 **Acesse o projeto:** https://github.com/dianamoraisn/web_project_around_pt
 
 ---
 
-## 🎨 Funcionalidades e Aprendizados
+## 🚀 Tecnologias utilizadas
 
-- **Edição de Perfil:** Atualização dinâmica do nome e da descrição do perfil por meio de um formulário interativo.
-- **Criação de Cartões:** Adição de novos cartões à galeria utilizando nome e URL de imagem informados pelo usuário.
-- **Interação com Cartões:** Funcionalidades para curtir e excluir cartões.
-- **Visualização de Imagens:** Abertura de imagens em tamanho ampliado por meio de janelas pop-up.
-- **Manipulação do DOM:** Criação, clonagem e atualização dinâmica de elementos HTML utilizando JavaScript.
-- **Eventos e Formulários:** Utilização de event listeners e `preventDefault()` para controlar o envio de formulários sem recarregar a página.
-- **Templates HTML:** Utilização da tag `<template>` para gerar cartões dinamicamente.
-- **Organização do Código:** Aplicação de boas práticas para tornar o código mais organizado e reutilizável.
+- **HTML5:** estrutura semântica, tag `<template>` para gerar cartões dinamicamente e atributos de validação (`required`, `minlength`, `maxlength`, `type="url"`).
+- **CSS3:** estilização com a metodologia BEM, arquivos separados por bloco (`blocks/`) e `normalize.css`.
+- **JavaScript:** manipulação do DOM, eventos e validação com a Constraint Validation API (`ValidityState`).
+- **Git e GitHub:** controle de versão e hospedagem com GitHub Pages.
+
+---
+
+## 🎨 Funcionalidades
+
+- **Edição de perfil:** atualização do nome e da descrição por meio de um pop-up com formulário.
+- **Criação de cartões:** adição de novos lugares com título e link de imagem.
+- **Curtir e excluir:** interação com cada cartão.
+- **Visualização ampliada:** imagem aberta em pop-up com legenda.
+- **Validação de formulários:** mensagens de erro exibidas abaixo de cada campo, em tempo real, usando as mensagens padrão do navegador.
+- **Botão de envio inteligente:** fica inativo enquanto houver campo inválido e só é ativado quando todos estiverem corretos.
+- **Reset da validação:** ao reabrir um pop-up, os erros anteriores são limpos e o botão tem o estado correto.
+- **Fechamento dos pop-ups:** pelo botão de fechar, pela tecla **Esc** ou clicando na área fora da janela.
+- **Layout responsivo:** adaptação a diferentes tamanhos de tela.
 
 ---
 
 ## 📂 Como visualizar o projeto localmente
 
-1. Faça o clone deste repositório para sua máquina.
-2. Abra a pasta do projeto no seu editor de código (ex.: VS Code).
-3. Execute o arquivo `index.html` utilizando a extensão **Live Server** para visualizar a página no navegador.
+1. Clone este repositório para a sua máquina.
+2. Abra a pasta do projeto em um editor de código (por exemplo, o VS Code).
+3. Abra o `index.html` com a extensão **Live Server** para ver a página no navegador.
 
 ---
 
 ## 👤 Autora
 
-- **Diana Morais** — Desenvolvedora em formação na TripleTen.
+**Diana Morais** — desenvolvedora em formação na TripleTen.
